@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Fatima Amer · CV</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Font: Inter + Cairo for clean bilingual look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #f0f7fc;
+            /* very light blue background */
+            font-family: 'Inter', 'Cairo', sans-serif;
+            line-height: 1.6;
+            padding: 2rem 1rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        /* top bar with language toggle */
+        
+        .top-bar {
+            width: 100%;
+            max-width: 1100px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: flex-end;
+        }
+        
+        .lang-switch {
+            display: flex;
+            gap: 0.75rem;
+            background: white;
+            padding: 0.5rem;
+            border-radius: 40px;
+            box-shadow: 0 4px 12px rgba(0, 119, 182, 0.12);
+        }
+        
+        .lang-btn {
+            border: none;
+            background: transparent;
+            padding: 0.6rem 1.8rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+            color: #1e4a6d;
+        }
+        
+        .lang-btn.active {
+            background: #0077b6;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0, 119, 182, 0.3);
+        }
+        /* main CV card */
+        
+        .cv-card {
+            max-width: 1100px;
+            width: 100%;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -12px rgba(0, 80, 120, 0.25);
+            overflow: hidden;
+            transition: all 0.2s;
+            border: 1px solid rgba(0, 119, 182, 0.15);
+        }
+        /* inner container (dir controlled by JS) */
+        
+        .cv-content {
+            padding: 2.5rem 2.2rem;
+        }
+        /* ===== HEADER with photo ===== */
+        
+        .cv-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .photo-frame {
+            flex-shrink: 0;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e6f2f9, #b3d9f0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid white;
+            box-shadow: 0 10px 20px -5px rgba(0, 119, 182, 0.3);
+        }
+        
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #c9e5f5;
+        }
+        
+        .name-title h1 {
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: #003459;
+            line-height: 1.2;
+            margin-bottom: 0.4rem;
+        }
+        
+        .name-title h2 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #0077b6;
+            background: #e1f0fa;
+            display: inline-block;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            letter-spacing: 0.3px;
+        }
+        /* ===== 2-COLUMN LAYOUT ===== */
+        
+        .cv-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2.2rem;
+            margin-top: 0.5rem;
+        }
+        /* left panel styling */
+        
+        .left-panel {
+            background: #f4fbfe;
+            padding: 1.8rem 1.5rem;
+            border-radius: 28px;
+            border: 1px solid rgba(0, 119, 182, 0.2);
+            box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.8), 0 6px 12px rgba(0, 80, 120, 0.08);
+        }
+        
+        .right-panel {
+            padding: 0.2rem 0;
+        }
+        /* section headings */
+        
+        .section {
+            margin-bottom: 2rem;
+        }
+        
+        .section h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #003459;
+            border-bottom: 3px solid #0077b6;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        
+        .section h3 i {
+            color: #0077b6;
+            font-size: 1.3rem;
+            width: 1.8rem;
+        }
+        /* contact items */
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.98rem;
+            color: #1e3e5c;
+            word-break: break-word;
+        }
+        
+        .contact-item i {
+            width: 1.8rem;
+            color: #0077b6;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+        
+        .dob {
+            font-weight: 500;
+        }
+        /* education & lists */
+        
+        .edu-text {
+            background: white;
+            padding: 1rem 1.2rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.02);
+            font-weight: 500;
+            border: 1px solid #cee7f5;
+        }
+        
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+        }
+        
+        .skill-tag {
+            background: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid #9fc9e7;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #003459;
+            box-shadow: 0 2px 6px rgba(0, 119, 182, 0.1);
+        }
+        
+        .lang-item {
+            background: white;
+            padding: 0.7rem 1.2rem;
+            border-radius: 30px;
+            margin-bottom: 0.7rem;
+            border: 1px solid #b5d6ed;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .lang-item i {
+            color: #0077b6;
+            font-size: 1.2rem;
+        }
+        /* experience entries */
+        
+        .exp-item {
+            margin-bottom: 1.8rem;
+        }
+        
+        .exp-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #003459;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.3rem 1rem;
+        }
+        
+        .exp-title span {
+            font-weight: 600;
+            color: #0077b6;
+            font-size: 0.95rem;
+        }
+        
+        .exp-place {
+            font-weight: 500;
+            color: #1d5a7a;
+            margin: 0.2rem 0 0.4rem 0;
+            font-size: 0.95rem;
+        }
+        
+        .exp-details {
+            list-style: none;
+            margin-top: 0.5rem;
+        }
+        
+        .exp-details li {
+            position: relative;
+            padding-right: 1.5rem;
+            /* will adapt with rtl */
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            color: #1a3b4e;
+        }
+        
+        .exp-details li::before {
+            content: "•";
+            color: #0077b6;
+            font-weight: bold;
+            font-size: 1.4rem;
+            position: absolute;
+            right: 0;
+            top: -0.3rem;
+        }
+        /* RTL specific adjustments (will be applied by dir) */
+        
+        [dir="rtl"] .exp-details li {
+            padding-right: 1.5rem;
+            padding-left: 0;
+        }
+        
+        [dir="rtl"] .exp-details li::before {
+            right: 0;
+            left: auto;
+        }
+        
+        [dir="rtl"] .contact-item {
+            flex-direction: row;
+        }
+        
+        [dir="rtl"] .section h3 i {
+            margin-left: 0.5rem;
+            margin-right: 0;
+        }
+        /* current work & additional */
+        
+        .current-box,
+        .additional-box {
+            background: #f0f9ff;
+            padding: 1.2rem 1.5rem;
+            border-radius: 24px;
+            border: 1px dashed #0077b6;
+            margin: 1.5rem 0 0.5rem;
+            font-weight: 500;
+            color: #003459;
+        }
+        
+        .additional-box {
+            background: #ffffff;
+            border: 1px solid #b3d9f0;
+        }
+        /* responsive */
+        
+        @media (max-width: 750px) {
+            .cv-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .cv-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .name-title h2 {
+                font-size: 1rem;
+            }
+            .photo-frame {
+                width: 110px;
+                height: 110px;
+            }
+            .cv-content {
+                padding: 1.8rem;
+            }
+        }
+        /* small tweaks */
+        
+        hr {
+            border: none;
+            border-top: 1px solid #c2e0f0;
+            margin: 1rem 0;
+        }
+        
+        .fa,
+        .fas,
+        .far {
+            font-family: "Font Awesome 6 Free";
+        }
+    </style>
+</head>
+
+<body>
+    <div class="top-bar">
+        <div class="lang-switch" id="langToggle">
+            <button class="lang-btn" id="btnEn">English</button>
+            <button class="lang-btn active" id="btnAr">العربية</button>
+        </div>
+    </div>
+
+    <div class="cv-card" id="cvCard">
+        <!-- dynamic content will be injected here, with proper dir -->
+        <div class="cv-content" id="cvContent" dir="rtl"></div>
+    </div>
+
+    <script>
+        (function() {
+            // ----------------------------------------------
+            // BILINGUAL CONTENT (ARABIC & ENGLISH)
+            // ----------------------------------------------
+            const photoURL = "fatima/ffe.jpeg"; // placeholder doctor photo
+
+            const content = {
+                ar: {
+                    name: "د. فاطمة عامر حسين علي",
+                    title: "طبيبة أسنان | مصممة Exocad | مساعدة أبحاث",
+                    location: "الحلة، بابل، العراق",
+                    dob: "٢٣ أيار ٢٠٠٠",
+                    phone: "07778724440",
+                    email: "drfatimaamer99700@gmail.com",
+                    summary: "طبيبة أسنان متحمسة وماهرة مع خبرة عملية في العديد من عيادات الأسنان. لدي خبرة في المساعدة في تقويم الأسنان، ودعم أبحاث الأسنان، وتصميم الأسنان باستخدام Exocad. كما أجيد التصميم الجرافيكي والعمل في الأكاديميات الطبية التعليمية. ملتزمة بالتعلم المستمر وتقديم رعاية أسنان عالية الجودة.",
+                    education: "بكالوريوس طب وجراحة الفم والأسنان - جامعة بابل - كلية طب الأسنان - ٢٠١٨-٢٠٢٣",
+                    experience: [{
+                        title: "طبيبة أسنان",
+                        place: "ثلاث عيادات أسنان – بابل، العراق",
+                        period: "٢٠٢٣ – حتى الآن",
+                        details: ["تقديم فحص وعلاج الأسنان", "إجراءات وقائية وعلاجية", "المساعدة في تخطيط العلاج وإدارة المرضى"]
+                    }, {
+                        title: "مساعدة تقويم أسنان",
+                        place: "عيادة تقويم خاصة – بابل",
+                        period: "",
+                        details: ["مساعدة أخصائي التقويم", "تحضير المواد والأدوات", "دعم رعاية المرضى"]
+                    }, {
+                        title: "مصممة أسنان Exocad",
+                        place: "",
+                        period: "",
+                        details: ["تصميم التعويضات السنية باستخدام Exocad", "نمذجة رقمية للتيجان والجسور والترميمات"]
+                    }, {
+                        title: "كادر أكاديمية طبية تعليمية",
+                        place: "",
+                        period: "",
+                        details: ["المشاركة في برامج تعليمية وتدريبية", "المساعدة في إعداد المواد التعليمية"]
+                    }, {
+                        title: "مساعد بحث (رسائل ماجستير)",
+                        place: "",
+                        period: "",
+                        details: ["المساعدة في إعداد الأبحاث الأكاديمية", "دعم جمع البيانات والتوثيق"]
+                    }, {
+                        title: "مصمم جرافيك",
+                        place: "",
+                        period: "",
+                        details: ["إنشاء تصاميم رقمية ومواد بصرية", "دعم المحتوى التعليمي والترويجي"]
+                    }],
+                    currentWork: "المركز التخصصي للطب البشري – المسيب – طبيبة أسنان (دوام جزئي)",
+                    skills: ["طب الأسنان السريري", "إدارة مرضى الأسنان", "مساعدة تقويم الأسنان", "تصميم Exocad", "دعم الأبحاث الطبية", "التصميم الجرافيكي", "التواصل والعمل الجماعي"],
+                    languages: [{
+                        name: "العربية",
+                        level: "اللغة الأم",
+                        icon: "fas fa-globe"
+                    }, {
+                        name: "الإنجليزية",
+                        level: "بطلاقة",
+                        icon: "fas fa-language"
+                    }],
+                    additional: "القدرة على العمل في بيئات طبية متعددة التخصصات، خبرة في كل من طب الأسنان السريري وتصميم الأسنان الرقمي، اهتمام قوي بتكنولوجيا الأسنان والبحث العلمي."
+                },
+                en: {
+                    name: "Dr. Fatima Amer Hussein Ali",
+                    title: "Dentist | Exocad Designer | Dental Research Assistant",
+                    location: "Hillah, Babil, Iraq",
+                    dob: "23 May 2000",
+                    phone: "07778724440",
+                    email: "drfatimaamer99700@gmail.com",
+                    summary: "Motivated and skilled Dentist with practical clinical experience in multiple dental clinics. Experienced in dental assistance in orthodontics, dental research support, and dental design using Exocad. Also skilled in graphic design and educational medical academy work. Dedicated to continuous learning and providing high-quality dental care.",
+                    education: "Bachelor of Oral and Dental Medicine and Surgery - University of Babylon – College of Dentistry - 2018 – 2023",
+                    experience: [{
+                        title: "Dentist",
+                        place: "Three Dental Clinics – Babil, Iraq",
+                        period: "2023 – Present",
+                        details: ["Providing dental examination and treatment", "Performing preventive and restorative procedures", "Assisting in treatment planning and patient management"]
+                    }, {
+                        title: "Orthodontic Dental Assistant",
+                        place: "Private Orthodontic Clinic – Babil",
+                        period: "",
+                        details: ["Assisting orthodontists", "Preparing orthodontic materials", "Supporting patient care"]
+                    }, {
+                        title: "Exocad Dental Designer",
+                        place: "",
+                        period: "",
+                        details: ["Designing dental prosthetics using Exocad", "Digital modeling for crowns, bridges, and restorations"]
+                    }, {
+                        title: "Medical Educational Academy Staff",
+                        place: "",
+                        period: "",
+                        details: ["Participating in educational programs", "Assisting in preparing medical learning materials"]
+                    }, {
+                        title: "Research Assistant (Master’s Theses)",
+                        place: "",
+                        period: "",
+                        details: ["Assisting in academic research preparation", "Supporting data collection and documentation"]
+                    }, {
+                        title: "Graphic Designer",
+                        place: "",
+                        period: "",
+                        details: ["Creating digital designs", "Supporting educational and promotional content"]
+                    }],
+                    currentWork: "Specialized Center for Human Medicine – Al-Musayyib - Dentist (Part-Time)",
+                    skills: ["Clinical Dentistry", "Dental Patient Management", "Orthodontic Assistance", "Exocad Dental Design", "Medical Research Support", "Graphic Design", "Communication & Teamwork"],
+                    languages: [{
+                        name: "Arabic",
+                        level: "Native",
+                        icon: "fas fa-globe"
+                    }, {
+                        name: "English",
+                        level: "Fluent",
+                        icon: "fas fa-language"
+                    }],
+                    additional: "Ability to work in multi-disciplinary medical environments. Experience in both clinical dentistry and digital dental design. Strong interest in dental technology and research."
+                }
+            };
+
+            // DOM elements
+            const cvContainer = document.getElementById('cvContent');
+            const btnEn = document.getElementById('btnEn');
+            const btnAr = document.getElementById('btnAr');
+            const langButtons = [btnEn, btnAr];
+
+            // helper: remove active class from both, add to current
+            function setActiveLang(lang) {
+                langButtons.forEach(btn => btn.classList.remove('active'));
+                if (lang === 'en') btnEn.classList.add('active');
+                else btnAr.classList.add('active');
+            }
+
+            // render CV based on language
+            function renderCV(lang) {
+                const data = content[lang];
+                const dir = lang === 'ar' ? 'rtl' : 'ltr';
+                cvContainer.dir = dir;
+                cvContainer.style.textAlign = dir === 'rtl' ? 'right' : 'left';
+
+                // build experience HTML
+                let expHTML = '';
+                data.experience.forEach(ex => {
+                    const periodHtml = ex.period ? `<span>${ex.period}</span>` : '';
+                    const placeHtml = ex.place ? `<div class="exp-place"><i class="fas fa-map-pin" style="margin-left:0.3rem; margin-right:0.3rem;"></i>${ex.place}</div>` : '';
+                    const detailsHtml = ex.details.map(d => `<li>${d}</li>`).join('');
+                    expHTML += `
+            <div class="exp-item">
+              <div class="exp-title">${ex.title} ${periodHtml}</div>
+              ${placeHtml}
+              <ul class="exp-details">${detailsHtml}</ul>
+            </div>
+          `;
+                });
+
+                // languages HTML
+                const langHtml = data.languages.map(l => `
+          <div class="lang-item"><i class="${l.icon}"></i> ${l.name} – ${l.level}</div>
+        `).join('');
+
+                // skills as tags
+                const skillsHtml = data.skills.map(s => `<span class="skill-tag">${s}</span>`).join('');
+
+                // full layout
+                const html = `
+          <!-- header with photo -->
+          <div class="cv-header">
+            <div class="photo-frame">
+              <img src="${photoURL}" alt="Dr. Fatima Amer">
+            </div>
+            <div class="name-title">
+              <h1>${data.name}</h1>
+              <h2>${data.title}</h2>
+            </div>
+          </div>
+
+          <!-- 2 column grid -->
+          <div class="cv-grid">
+            <!-- LEFT COLUMN (personal, contact, edu, skills, lang) -->
+            <div class="left-panel">
+              <!-- contact -->
+              <div class="section">
+                <h3><i class="fas fa-address-card"></i> ${lang === 'ar' ? 'معلومات الاتصال' : 'Contact'}</h3>
+                <div class="contact-item"><i class="fas fa-map-marker-alt"></i> <span>${data.location}</span></div>
+                <div class="contact-item dob"><i class="fas fa-calendar-alt"></i> <span>${data.dob}</span></div>
+                <div class="contact-item"><i class="fas fa-phone-alt"></i> <span dir="ltr">${data.phone}</span></div>
+                <div class="contact-item"><i class="fas fa-envelope"></i> <span>${data.email}</span></div>
+              </div>
+
+              <!-- education -->
+              <div class="section">
+                <h3><i class="fas fa-graduation-cap"></i> ${lang === 'ar' ? 'التعليم' : 'Education'}</h3>
+                <div class="edu-text">${data.education}</div>
+              </div>
+
+              <!-- skills -->
+              <div class="section">
+                <h3><i class="fas fa-stethoscope"></i> ${lang === 'ar' ? 'المهارات' : 'Skills'}</h3>
+                <div class="skill-tags">${skillsHtml}</div>
+              </div>
+
+              <!-- languages -->
+              <div class="section">
+                <h3><i class="fas fa-language"></i> ${lang === 'ar' ? 'اللغات' : 'Languages'}</h3>
+                ${langHtml}
+              </div>
+            </div>
+
+            <!-- RIGHT COLUMN (summary, experience, current, additional) -->
+            <div class="right-panel">
+              <!-- professional summary -->
+              <div class="section">
+                <h3><i class="fas fa-user-md"></i> ${lang === 'ar' ? 'ملخص مهني' : 'Professional Summary'}</h3>
+                <p style="background: #f6fbfe; padding: 1rem 1.3rem; border-radius: 24px;">${data.summary}</p>
+              </div>
+
+              <!-- experience -->
+              <div class="section">
+                <h3><i class="fas fa-briefcase"></i> ${lang === 'ar' ? 'الخبرة المهنية' : 'Professional Experience'}</h3>
+                ${expHTML}
+              </div>
+
+              <!-- current work -->
+              <div class="section">
+                <h3><i class="fas fa-clock"></i> ${lang === 'ar' ? 'العمل الحالي' : 'Current Work'}</h3>
+                <div class="current-box"><i class="fas fa-hospital" style="margin-left:0.5rem;"></i> ${data.currentWork}</div>
+              </div>
+
+              <!-- additional info -->
+              <div class="section">
+                <h3><i class="fas fa-info-circle"></i> ${lang === 'ar' ? 'معلومات إضافية' : 'Additional Information'}</h3>
+                <div class="additional-box">${data.additional}</div>
+              </div>
+            </div>
+          </div>
+        `;
+
+                cvContainer.innerHTML = html;
+            }
+
+            // event listeners
+            btnEn.addEventListener('click', () => {
+                renderCV('en');
+                setActiveLang('en');
+            });
+            btnAr.addEventListener('click', () => {
+                renderCV('ar');
+                setActiveLang('ar');
+            });
+
+            // initial render (Arabic as default)
+            renderCV('ar');
+        })();
+    </script>
+    <!-- small note: the photo is a placeholder from randomuser.me; replace with actual image if needed -->
+</body>
+
+</html>
